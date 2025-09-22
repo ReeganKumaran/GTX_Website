@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import emailjs from '@emailjs/browser';
-import { 
-  Mail, 
-  Phone, 
-  MapPin, 
-  Facebook, 
-  Twitter, 
-  Linkedin, 
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Facebook,
+  Twitter,
+  Linkedin,
   Youtube,
   Send,
   Heart,
@@ -175,7 +176,7 @@ const ContactFooter = () => {
       </div>
 
       <div className="max-w-7xl mx-auto px-6 py-12">
-        <div className="grid lg:grid-cols-4 md:grid-cols-2 gap-8">
+        <div className="grid lg lg:grid-cols-3 md:grid-cols-2 gap-8">
           <div>
             <h3 className="text-xl font-bold text-gray-900 mb-4">Gravitorix</h3>
             <p className="text-gray-600 mb-6">
@@ -189,8 +190,9 @@ const ContactFooter = () => {
               ))}
             </div>
           </div>
-
-          <div>
+<div></div>
+{/* <div></div> */}
+          {/* <div>
             <h4 className="font-semibold text-gray-900 mb-4">Company</h4>
             <ul className="space-y-2">
               {['About Us', 'Our Team', 'Careers', 'News', 'Contact'].map((link, i) => (
@@ -199,9 +201,9 @@ const ContactFooter = () => {
                 </li>
               ))}
             </ul>
-          </div>
+          </div> */}
 
-          <div>
+          {/* <div>
             <h4 className="font-semibold text-gray-900 mb-4">Solutions</h4>
             <ul className="space-y-2">
               {['Enterprise', 'Small Business', 'Startups', 'E-commerce', 'Healthcare'].map((solution, i) => (
@@ -210,14 +212,14 @@ const ContactFooter = () => {
                 </li>
               ))}
             </ul>
-          </div>
+          </div> */}
 
           <div>
             <h4 className="font-semibold text-gray-900 mb-4">Contact Info</h4>
             <div className="space-y-4">
               <div className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-blue-600 mt-1 flex-shrink-0" />
-                <span className="text-gray-600">Raj Studios 85, Kadalaiyur Rd, KOVILPATTI TAMIL NADU 628501</span>
+                <span className="text-gray-600">Gravitorix private limited company 85, Kadalaiyur Rd, Kovilpatti Tamil Nadu 628501</span>
               </div>
               <div className="flex items-center gap-3">
                 <Phone className="w-5 h-5 text-blue-600 flex-shrink-0" />
@@ -236,9 +238,8 @@ const ContactFooter = () => {
             Made with <Heart className="w-4 h-4 text-red-500 mx-1" /> by Gravitorix © 2025
           </p>
           <div className="flex space-x-6 mt-4 md:mt-0">
-            <a href="#" className="text-gray-500 hover:text-gray-700 text-sm">Privacy Policy</a>
-            <a href="#" className="text-gray-500 hover:text-gray-700 text-sm">Terms of Service</a>
-            <a href="#" className="text-gray-500 hover:text-gray-700 text-sm">Sitemap</a>
+            <Link to="/privacy-policy" className="text-gray-500 hover:text-gray-700 text-sm">Privacy Policy</Link>
+            <Link to="/terms-of-service" className="text-gray-500 hover:text-gray-700 text-sm">Terms of Service</Link>
           </div>
         </div>
       </div>
