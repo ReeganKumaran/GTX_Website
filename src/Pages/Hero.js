@@ -13,6 +13,15 @@ const Hero = () => {
     }
   };
 
+  const scrollToContact = () => {
+    const element = document.getElementById("contact");
+    if (element) {
+      const navbarOffset = 0;
+      const y = element.getBoundingClientRect().top + window.pageYOffset - navbarOffset;
+      window.scrollTo({ top: y, behavior: "smooth" });
+    }
+  };
+
   return (
     <div className="relative min-h-[90vh] flex items-center overflow-hidden -px-5 sm:-px-[5vw] md:-px-[5vw] lg:-px-[9vw]  ">
       {/* Animated Background */}
@@ -67,13 +76,15 @@ const Hero = () => {
               transition={{ delay: 0.5 }}
               className="flex gap-4 mt-8"
             >
-              <button className="group bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-700 hover:to-sky-700 text-white px-8 py-3 rounded-full font-medium transition-all duration-300 transform hover:scale-105 hover:shadow-xl flex items-center gap-2">
+              <button
+                onClick={scrollToContact}
+                className="group bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-700 hover:to-sky-700 text-white px-8 py-3 rounded-full font-medium transition-all duration-300 transform hover:scale-105 hover:shadow-xl flex items-center gap-2">
                 Let's Get Started
                 <ArrowRight className="group-hover:translate-x-1 transition-transform" size={18} />
               </button>
-              <button className="border-2 border-blue-600 text-blue-600 hover:bg-blue-50 px-8 py-3 rounded-full font-medium transition-all duration-300">
+              {/* <button className="border-2 border-blue-600 text-blue-600 hover:bg-blue-50 px-8 py-3 rounded-full font-medium transition-all duration-300">
                 View Our Work
-              </button>
+              </button> */}
             </motion.div>
 
             <motion.div
