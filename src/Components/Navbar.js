@@ -1,11 +1,14 @@
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
+import { useNavigate, useLocation } from "react-router-dom";
 import { assets } from "../assets/assets";
 
 const Navbar = () => {
   const [visible, setVisible] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
+  const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -42,13 +45,25 @@ const Navbar = () => {
   ];
 
   const scrollToSection = (sectionId) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      const navbarOffset = 0;
-      const y =
-        element.getBoundingClientRect().top + window.pageYOffset - navbarOffset;
-
-      window.scrollTo({ top: y, behavior: "smooth" });
+    // If we're not on the home page, navigate to home first
+    if (location.pathname !== '/') {
+      navigate('/');
+      // Wait a bit for navigation to complete, then scroll
+      setTimeout(() => {
+        const element = document.getElementById(sectionId);
+        if (element) {
+          const navbarOffset = 0;
+          const y = element.getBoundingClientRect().top + window.pageYOffset - navbarOffset;
+          window.scrollTo({ top: y, behavior: "smooth" });
+        }
+      }, 100);
+    } else {
+      const element = document.getElementById(sectionId);
+      if (element) {
+        const navbarOffset = 0;
+        const y = element.getBoundingClientRect().top + window.pageYOffset - navbarOffset;
+        window.scrollTo({ top: y, behavior: "smooth" });
+      }
     }
     setVisible(false);
   };
