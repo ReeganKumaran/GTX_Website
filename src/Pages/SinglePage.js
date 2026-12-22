@@ -2,14 +2,16 @@ import { motion } from 'framer-motion';
 import Hero from './Hero';
 import AboutUs from './About';
 import Services from './Services';
-import MeetThePeople from './MeetThePeople';
-import GreatSoftware from './GreatSoftware';
 import Ourdesign from './Ourdesign';
 import TechStack from './TechStack';
 import TimeLine from './TimeLine/TimeLine';
 import HireDevelopers from './HireDevelopers';
 import ContactFooter from './ContactFooter';
+import usePageTitle from '../hooks/usePageTitle';
+
 const SinglePage = () => {
+  usePageTitle();
+
   const fadeInUp = {
     initial: { opacity: 0, y: 20 },
     animate: { opacity: 1, y: 0 },
@@ -22,11 +24,11 @@ const SinglePage = () => {
       animate={{ opacity: 1 }}
       transition={{ duration: 0.5 }}
     >
-      <section id="home">
+      <section id="home" className="scroll-mt-24">
         <Hero />
       </section>
       
-      <section id="about">
+      <section id="about" className="scroll-mt-14">
         <motion.div {...fadeInUp}>
           <AboutUs />
         </motion.div>
@@ -38,7 +40,7 @@ const SinglePage = () => {
         </motion.div>
       </section>
       
-      <section id="services">
+      <section id="services" className="scroll-mt-14">
         <motion.div {...fadeInUp}>
           <Services />
         </motion.div>
@@ -53,7 +55,7 @@ const SinglePage = () => {
       {/* <motion.div {...fadeInUp}>
         <GreatSoftware />
       </motion.div> */}
-      <section id="contact">
+      <section id="contact" className="scroll-mt-14">
         <motion.div {...fadeInUp}>
           <HireDevelopers />
         </motion.div>

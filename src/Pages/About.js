@@ -1,6 +1,5 @@
 import React from "react";
 import { Users, Target, Award, ChevronRight } from "lucide-react";
-import { useEffect } from "react";
 import { motion } from "framer-motion";
 const yAxis = 150;
 const headingVariants = {
@@ -35,13 +34,11 @@ const letterVariants = {
   visible: { opacity: 1, y: 0 },
 };
 const AboutUs = () => {
-  const containerRef = React.useRef(null);
-
   return (
-    <section className="bg-white py-10" ref={containerRef}>
+    <div className="bg-white py-16">
       <div className="max-w-6xl mx-auto px-6">
         <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-gray-900 mb-6">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
             <motion.span
               variants={headingVariants}
               initial="hidden"
@@ -49,43 +46,49 @@ const AboutUs = () => {
               viewport={{ once: true, amount: 1 }}
               style={{ display: "inline-block" }}
             >
-              {"About_Our_Company".split("").map((char, index) => (
-                <motion.span
-                  key={index}
-                  variants={letterVariants}
-                  style={{ display: "inline-block" }}
+              {/* Letters animate one by one, so give screen readers the whole text. */}
+              <span className="sr-only">About Our Company</span>
+              {["About", "Our", "Company"].map((word) => (
+                <span
+                  key={word}
+                  aria-hidden="true"
+                  className="inline-block whitespace-nowrap mx-[0.14em]"
                 >
-                  {char === "_" ? "\u00A0" : char}
-                </motion.span>
+                  {word.split("").map((char, index) => (
+                    <motion.span
+                      key={index}
+                      variants={letterVariants}
+                      style={{ display: "inline-block" }}
+                    >
+                      {char}
+                    </motion.span>
+                  ))}
+                </span>
               ))}
             </motion.span>
           </h2>
-          <motion.div
-          className="text-center group"
-          variants={cardVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-        > 
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+          <motion.p
+            className="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto"
+            variants={cardVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+          >
             We're a forward-thinking company dedicated to delivering exceptional
             results through innovation, expertise, and unwavering commitment to
             our clients' success.
-          </p>
-          </motion.div>
+          </motion.p>
         </div>
         <motion.div
-          className="text-center group"
           variants={cardVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.05 }}
         >
-          {/* card content inside */}
           <div className="grid md:grid-cols-3 gap-8 mb-16">
             <div className="text-center group">
               <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-blue-200 transition-colors">
-                <Users className="w-8 h-8 text-blue-600" />
+                <Users className="w-8 h-8 text-blue-600" aria-hidden="true" />
               </div>
               <h3 className="text-xl font-semibold text-gray-900 mb-3">
                 Expert Team
@@ -98,7 +101,7 @@ const AboutUs = () => {
 
             <div className="text-center group">
               <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-green-200 transition-colors">
-                <Target className="w-8 h-8 text-green-600" />
+                <Target className="w-8 h-8 text-green-600" aria-hidden="true" />
               </div>
               <h3 className="text-xl font-semibold text-gray-900 mb-3">
                 Clear Vision
@@ -111,7 +114,7 @@ const AboutUs = () => {
 
             <div className="text-center group">
               <div className="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-orange-200 transition-colors">
-                <Award className="w-8 h-8 text-orange-600" />
+                <Award className="w-8 h-8 text-orange-600" aria-hidden="true" />
               </div>
               <h3 className="text-xl font-semibold text-gray-900 mb-3">
                 Quality Focus
@@ -123,7 +126,7 @@ const AboutUs = () => {
             </div>
           </div>
 
-          <div className="bg-gray-50 rounded-2xl p-8 md:p-12">
+          <div className="bg-gray-50 rounded-2xl p-6 sm:p-8 md:p-12">
             <div className="grid md:grid-cols-2 gap-8 items-center">
               <div>
                 <h3 className="text-3xl font-bold text-gray-900 mb-4">
@@ -134,30 +137,30 @@ const AboutUs = () => {
                   that drive growth, enhance efficiency, and create lasting
                   value for all stakeholders.
                 </p>
-                <div className="space-y-3">
-                  <div className="flex items-center gap-3">
-                    <ChevronRight className="w-5 h-5 text-blue-600" />
+                <ul className="space-y-3">
+                  <li className="flex items-center gap-3">
+                    <ChevronRight className="w-5 h-5 text-blue-600" aria-hidden="true" />
                     <span className="text-gray-700">
                       Innovation-driven approach
                     </span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <ChevronRight className="w-5 h-5 text-blue-600" />
+                  </li>
+                  <li className="flex items-center gap-3">
+                    <ChevronRight className="w-5 h-5 text-blue-600" aria-hidden="true" />
                     <span className="text-gray-700">
                       Client-centric solutions
                     </span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <ChevronRight className="w-5 h-5 text-blue-600" />
+                  </li>
+                  <li className="flex items-center gap-3">
+                    <ChevronRight className="w-5 h-5 text-blue-600" aria-hidden="true" />
                     <span className="text-gray-700">
                       Sustainable growth focus
                     </span>
-                  </div>
-                </div>
+                  </li>
+                </ul>
               </div>
 
-              <div className="grid grid-cols-2 gap-6">
-                <div className="bg-white p-6 rounded-xl shadow-sm border">
+              <div className="grid grid-cols-2 gap-4 sm:gap-6">
+                <div className="bg-white p-4 sm:p-6 text-center rounded-xl shadow-sm border border-gray-200">
                   <div className="text-3xl font-bold text-blue-600 mb-2">
                     1+
                   </div>
@@ -165,23 +168,23 @@ const AboutUs = () => {
                     Projects Completed
                   </div>
                 </div>
-                <div className="bg-white p-6 rounded-xl shadow-sm border">
-                  <div className="text-3xl font-bold text-green-600 mb-2">
+                <div className="bg-white p-4 sm:p-6 text-center rounded-xl shadow-sm border border-gray-200">
+                  <div className="text-3xl font-bold text-green-700 mb-2">
                     100%
                   </div>
                   <div className="text-gray-600 font-medium">
                     Client Satisfaction
                   </div>
                 </div>
-                <div className="bg-white p-6 rounded-xl shadow-sm border">
-                  <div className="text-3xl font-bold text-orange-600 mb-2">
+                <div className="bg-white p-4 sm:p-6 text-center rounded-xl shadow-sm border border-gray-200">
+                  <div className="text-3xl font-bold text-orange-700 mb-2">
                     24/7
                   </div>
                   <div className="text-gray-600 font-medium">
                     Support Available
                   </div>
                 </div>
-                <div className="bg-white p-6 rounded-xl shadow-sm border">
+                <div className="bg-white p-4 sm:p-6 text-center rounded-xl shadow-sm border border-gray-200">
                   <div className="text-3xl font-bold text-purple-600 mb-2">
                     1+
                   </div>
@@ -194,7 +197,7 @@ const AboutUs = () => {
           </div>
         </motion.div>
       </div>
-    </section>
+    </div>
   );
 };
 

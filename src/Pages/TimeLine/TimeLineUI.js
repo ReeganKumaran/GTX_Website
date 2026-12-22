@@ -1,18 +1,21 @@
-import { useScroll, useTransform, motion } from "motion/react";
+import { useScroll, useTransform, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import Header from "../../Components/Header";
 
-export default function TimeLineUI({ data }) {
-  const ref = useRef(null);
+/** Vertical timeline whose line fills in as the visitor scrolls. */
+export default function TimeLineUI({ steps }) {
+  const listRef = useRef(null);
   const containerRef = useRef(null);
   const [height, setHeight] = useState(0);
 
+  // The height changes when text wraps differently or the layout is shown for
+  // the first time after a resize, so keep measuring it.
   useEffect(() => {
-    if (ref.current) {
-      const rect = ref.current.getBoundingClientRect();
-      setHeight(rect.height);
-    }
-  }, [ref]);
+    const measure = () => setHeight(listRef.current?.offsetHeight || 0);
+
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -23,50 +26,40 @@ export default function TimeLineUI({ data }) {
   const opacityTransform = useTransform(scrollYProgress, [0, 0.1], [0, 1]);
 
   return (
-    <div
-      className="w-full bg-gray-50  font-sans md:px-10"
-      ref={containerRef}
-    >
-      <div className="text-center mb-10 flex flex-col items-center justify-center">
-        <div className="w-20 h-1 bg-purple-600 mb-2 rounded-full"></div>
-        <Header text1="How development " text2="through Alcaline works" />
-      </div>
-
-      <div ref={ref} className="relative max-w-7xl mx-auto pb-20">
-        {data.map((item, index) => (
-          <div
-            key={index}
-            className="flex justify-start pt-10 md:pt-40 md:gap-10"
-          >
-            <div className="sticky flex flex-col md:flex-row z-10 items-center top-40 self-start max-w-xs lg:max-w-sm md:w-full">
-              <div className="h-10 absolute left-3 md:left-3 w-10 rounded-full bg-purple-100 flex items-center justify-center">
-                <div className="h-4 w-4 rounded-full bg-purple-600 border-2 border-purple-200 p-2" />
+    <div className="relative w-full md:px-10" ref={containerRef}>
+      <div className="relative max-w-7xl mx-auto pb-24">
+        <ol ref={listRef}>
+          {steps.map((step) => (
+            <li
+              key={step.id}
+              className="flex justify-start pt-10 md:pt-16 first:pt-0"
+            >
+              <div className="sticky top-32 self-start z-10 ml-3 h-10 w-10 flex-shrink-0 rounded-full bg-blue-100 text-blue-700 font-bold flex items-center justify-center">
+                <span aria-hidden="true">{step.id}</span>
               </div>
-              <h3 className="hidden md:block text-xl md:pl-20 md:text-5xl font-bold text-gray-800 ">
-                {item.title}
-              </h3>
-            </div>
 
-            <div className="relative pl-20 pr-4 md:pl-4 w-full">
-              <h3 className="md:hidden block text-2xl mb-4 text-left font-bold text-gray-800">
-                {item.title}
-              </h3>
-              {item.content}{" "}
-            </div>
-          </div>
-        ))}
+              <div className="pl-5 pr-4 pt-1 max-w-2xl">
+                <h3 className="text-xl md:text-2xl mb-2 font-bold text-gray-800">
+                  {step.title}
+                </h3>
+                <p className="text-sm md:text-base text-gray-600 leading-relaxed">
+                  {step.description}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
         <div
-          style={{
-            height: height + "px",
-          }}
-          className="absolute md:left-8 left-8 top-0 overflow-hidden w-[2px] bg-[linear-gradient(to_bottom,var(--tw-gradient-stops))] from-transparent from-[0%] via-purple-200 to-transparent to-[99%]  [mask-image:linear-gradient(to_bottom,transparent_0%,black_10%,black_90%,transparent_100%)] "
+          aria-hidden="true"
+          style={{ height }}
+          className="absolute left-[31px] top-0 overflow-hidden w-0.5 bg-blue-200"
         >
           <motion.div
             style={{
               height: heightTransform,
               opacity: opacityTransform,
             }}
-            className="absolute inset-x-0 top-0  w-[2px] bg-gradient-to-t from-purple-600 via-purple-400 to-transparent from-[0%] via-[10%] rounded-full"
+            className="absolute inset-x-0 top-0 w-0.5 bg-gradient-to-t from-blue-600 to-blue-400 rounded-full"
           />
         </div>
       </div>

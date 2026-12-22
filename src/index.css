@@ -1,8 +1,25 @@
-@import url('https://fonts.googleapis.com/css2?family=Gidole&family=Outfit:wght@100..900&family=Prata&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  /* One visible keyboard focus style for every link, button and tab. */
+  :focus-visible {
+    outline: 2px solid #2563EB;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
 
 /* tailwind.css or any global CSS file */
 .scrollbar-hide {
@@ -11,10 +28,6 @@
   .scrollbar-hide::-webkit-scrollbar {
     display: none; /* Chrome, Safari, Opera */
   }
-
-/* * {
-  font-family: outfit;
-} */
 
 .prata-regular {
   font-family: "Prata", serif;
@@ -31,12 +44,14 @@
 .text-gradient1 {
   background: linear-gradient(to right, #3B82F6, #1E40AF);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .text-gradient2 {
-  background: linear-gradient(to right, #60A5FA, #2563EB);
+  background: linear-gradient(to right, #3B82F6, #2563EB);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
