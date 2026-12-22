@@ -1,5 +1,5 @@
 import FeaturedResources1 from "./illustrations/Rectangle 10.svg";
-import Rocket from "./illustrations/Rocket_perspective_matte.svg";
+import Rocket from "./illustrations/rocket.webp";
 import CaseStudy from "./illustrations/Case-study__image.svg";
 import logo1 from "./logos/logo1.svg";
 import logo2 from "./logos/logo2.svg";
@@ -15,7 +15,7 @@ import Profile from "./illustrations/Ellipse 185.svg";
 import Python from "./tech/Python.svg";
 import Java from "./tech/Java.svg";
 import NETcore from "./tech/NET core.svg";
-import mysql from "./tech/kisspng-mysqli-php-database-linux-coding-5ac4824a2e87e0 1.svg";
+import mysql from "./tech/mysql.webp";
 import mongodb from "./tech/mon 1.svg";
 import nodejs from "./tech/Node.js.svg";
 import PHP from "./tech/PHP.svg";
@@ -31,11 +31,11 @@ import code from "./images/code.png";
 import left_arrow from "./icons/left_arrow.svg";
 import right_arrow from "./icons/right_arrow.svg";
 
-import heart from "./illustrations/Heart_rate_perspective_matte.svg";
-import lock from "./illustrations/Padlock_perspective_matte.svg";
-import Code from "./illustrations/Code_perspective_matte.svg";
-import shield from "./illustrations/Shield_perspective_matte.svg";
-import success from "./illustrations/Success_perspective_matte (1).svg";
+import heart from "./illustrations/heart-rate.webp";
+import lock from "./illustrations/padlock.webp";
+import Code from "./illustrations/code-brackets.webp";
+import shield from "./illustrations/shield.webp";
+import success from "./illustrations/success.webp";
 import timcook from "./people/timcook.jpeg";
 import satya_nadella from "./people/satya nadella.jpeg";
 import sundarpichai from "./people/sundar pichai.jpeg";
@@ -141,7 +141,7 @@ export const services = [
 
   {
     image: <FaLaptopCode size={40} color="#3B82F6" />,
-    title: "Web design & Development",
+    title: "Web Design & Development",
     description:
       "From startups to enterprises, we build websites that are modern, responsive, and built to impress.",
   },
@@ -367,7 +367,7 @@ export const ourDesign = [
     id: 2,
     img: Code,
     bgColor: "bg-gradient-to-r from-[#68DBF2] to-[#509CF5]",
-    title: " Developing Shared Understanding",
+    title: "Developing Shared Understanding",
     description:
       "Our collaborative approach bridges the gap between designers and developers, fostering a shared vision for project success.",
   },
@@ -375,7 +375,7 @@ export const ourDesign = [
     id: 3,
     img: heart,
     bgColor: "bg-gradient-to-r from-[#FF92AE] to-[#FF3D9A]",
-    title: " Proven Experience and Expertise",
+    title: "Proven Experience and Expertise",
     description:
       "With years of experience, our team delivers innovative solutions backed by technical expertise and industry knowledge.",
   },
@@ -391,7 +391,7 @@ export const ourDesign = [
     id: 5,
     img: success,
     bgColor: "bg-gradient-to-r from-[#F7936F] to-[#FFEF5E]",
-    title: " Code Reviews",
+    title: "Code Reviews",
     description:
       "Our rigorous code review process guarantees high-quality, maintainable, and efficient code for every project.",
   },
@@ -399,7 +399,7 @@ export const ourDesign = [
     id: 6,
     img: lock,
     bgColor: "bg-gradient-to-r from-[#57007B] to-[#F76680]",
-    title: " Quality Assurance & Testing",
+    title: "Quality Assurance & Testing",
     description:
       "We deliver reliable and bug-free solutions through comprehensive quality assurance and testing practices.",
   },
@@ -443,83 +443,6 @@ export const logos = [
   { img: logo7 },
 ];
 
-// export const techStack = [
-//     {
-//       id: 1,
-//       name: "Backend",
-//       images: [
-//         { name: "Node.js", image: nodejs },
-//         { name: "PHP", image: PHP },
-//         { name: "MySQL", image: mysql },
-//         { name: "Java", image: Java },
-//         { name: ".NET Core", image: NETcore },
-//         { name: "Python", image: Python },
-//         { name: "Rails", image: Ruby },
-//         { name: "Go", image: go },
-//         { name: "MongoDB", image: mongodb },
-//       ],    },
-//     {
-//       id: 2,
-//       name: "Frontend",
-//       images: [
-//         { name: "Node.js", image: nodejs },
-//         { name: "PHP", image: PHP },
-//         { name: "MySQL", image: mysql },
-//         { name: "Java", image: Java },
-//         { name: "Python", image: Python },
-//         { name: "Rails", image: Ruby },
-//         { name: "Go", image: go },
-//          { name: ".NET Core", image: NETcore },
-//       ],    },
-//     {
-//       id: 3,
-//       name: "Databases",
-//       images: [
-//          { name: "PHP", image: PHP },
-//         { name: "MySQL", image: mysql },
-//         { name: "Java", image: Java },
-//         { name: "Python", image: Python },
-//         { name: "Rails", image: Ruby },
-//         { name: "Go", image: go },
-//         { name: "MongoDB", image: mongodb },
-//        ],    },
-//     {
-//       id: 4,
-//       name: "CMS",
-//       images: [
-//         { name: "Node.js", image: nodejs },
-//         { name: "PHP", image: PHP },
-//         { name: "MySQL", image: mysql },
-//         { name: "Java", image: Java },
-//         { name: "Python", image: Python },
-//         { name: "Rails", image: Ruby },
-//         { name: "Go", image: go },
- 
-//       ],    },
-//     {
-//       id: 5,
-//       name: "Cloud Testing",
-//       images: [
-//         { name: "Node.js", image: nodejs },
-//         { name: "PHP", image: PHP },
-//         { name: "MySQL", image: mysql },
-//         { name: "Java", image: Java },
-//         { name: "Python", image: Python },
-//         { name: "Rails", image: Ruby },
-    
-//       ],    },
-//     {
-//       id: 6,
-//       name: "DevOps",
-//       images: [
-//         { name: "Node.js", image: nodejs },
-//         { name: "PHP", image: PHP },
-//         { name: "MySQL", image: mysql },
-//         { name: "Java", image: Java },
-//         { name: "Python", image: Python },
- 
-//       ],    },
-//   ];
 export const techStack = [
   {
     id: 1,
@@ -569,7 +492,7 @@ export const techStack = [
       { name: "WordPress", image: wordpress },
       { name: "Drupal", image: drupal },
       { name: "Joomla", image: joomla },
-      { name: "strapi", image: strapi },
+      { name: "Strapi", image: strapi },
       { name: "Sanity", image: sanity },
     ],
   },
