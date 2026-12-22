@@ -1,245 +1,165 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import emailjs from '@emailjs/browser';
-import {
-  Mail,
-  Phone,
-  MapPin,
-  Facebook,
-  Twitter,
-  Linkedin,
-  Youtube,
-  Send,
-  Heart,
-  CheckCircle,
-  AlertCircle
-} from 'lucide-react';
+import { Mail, Phone, MapPin, Heart } from 'lucide-react';
+import FormField from '../Components/FormField';
+import FormStatus from '../Components/FormStatus';
+import SubmitButton from '../Components/SubmitButton';
+import { company, sectionLinks, socialLinks } from '../config/site';
+import useEmailForm from '../hooks/useEmailForm';
+import { sendEmail } from '../services/email';
+import { validateContact } from '../utils/validation';
+
+const INITIAL_VALUES = { name: '', email: '', message: '' };
+
+const activeSocialLinks = socialLinks.filter(({ href }) => href);
+
+const sendContactMessage = ({ name, email, message }) => {
+  const sender = name || 'Website Visitor';
+
+  return sendEmail(process.env.REACT_APP_EMAILJS_TEMPLATE_ID, {
+    from_name: sender,
+    from_email: email,
+    message,
+    reply_to: email,
+    // Additional parameters to ensure data is captured
+    user_name: sender,
+    user_email: email,
+    contact_name: sender,
+    contact_email: email,
+    sender_name: sender,
+    sender_email: email,
+  });
+};
 
 const ContactFooter = () => {
-  const [email, setEmail] = useState('');
-  const [name, setName] = useState('');
-  const [message, setMessage] = useState('');
-  const [loading, setLoading] = useState(false);
-  const [notification, setNotification] = useState({ show: false, type: '', message: '' });
+  const { values, errors, status, sending, handleChange, handleSubmit } = useEmailForm({
+    initialValues: INITIAL_VALUES,
+    validate: validateContact,
+    send: sendContactMessage,
+    successMessage: "Thank you for reaching out! We'll get back to you soon.",
+  });
 
-  // Initialize EmailJS when component mounts
-  useEffect(() => {
-    const publicKey = process.env.REACT_APP_EMAILJS_PUBLIC_KEY;
-    
-    if (publicKey) {
-      emailjs.init(publicKey);
-    }
-  }, []);
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setLoading(true);
-    setNotification({ show: false, type: '', message: '' });
-
-
-    try {
-      // Template parameters for EmailJS
-      const templateParams = {
-        from_name: name || 'Website Visitor',
-        from_email: email,
-        message: message,
-        to_email: process.env.REACT_APP_EMAILJS_TO_EMAIL || 'contact@gravitorix.com',
-        reply_to: email,
-        timestamp: new Date().toISOString(),
-        // Additional parameters to ensure data is captured
-        user_name: name || 'Website Visitor',
-        user_email: email,
-        contact_name: name || 'Website Visitor',
-        contact_email: email,
-        sender_name: name || 'Website Visitor',
-        sender_email: email,
-      };
-
-
-      // Send email using EmailJS
-      const result = await emailjs.send(
-        process.env.REACT_APP_EMAILJS_SERVICE_ID,
-        process.env.REACT_APP_EMAILJS_TEMPLATE_ID,
-        templateParams,
-        process.env.REACT_APP_EMAILJS_PUBLIC_KEY
-      );
-
-      
-      // Show success notification
-      setNotification({
-        show: true,
-        type: 'success',
-        message: 'Thank you for reaching out! We\'ll get back to you soon.'
-      });
-      
-      // Clear inputs
-      setName('');
-      setEmail('');
-      setMessage('');
-      
-      // Hide notification after 5 seconds
-      setTimeout(() => {
-        setNotification({ show: false, type: '', message: '' });
-      }, 5000);
-      
-    } catch (error) {
-      
-      // Show error notification
-      setNotification({
-        show: true,
-        type: 'error',
-        message: 'Failed to send message. Please try again or email us directly.'
-      });
-      
-      // Hide notification after 5 seconds
-      setTimeout(() => {
-        setNotification({ show: false, type: '', message: '' });
-      }, 5000);
-    } finally {
-      setLoading(false);
-    }
-  };
+  const field = (name) => ({
+    id: `contact-${name}`,
+    name,
+    value: values[name],
+    error: errors[name],
+    onChange: handleChange,
+    disabled: sending,
+  });
 
   return (
     <footer className="bg-white border-t border-gray-200">
-      <div
-        style={{backgroundImage: 'linear-gradient(to right, #dbeafe, #bfdbfe)'}}
-        className="py-12 rounded-2xl">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <h3 className="text-3xl font-bold text-gray-900 mb-4">Let's Connect</h3>
-          <p className="text-gray-600 mb-8 text-lg">
+      <div className="px-4 sm:px-6 pt-12">
+        <div className="max-w-7xl mx-auto py-12 px-4 sm:px-6 rounded-2xl bg-gradient-to-r from-blue-100 to-blue-200 text-center">
+          <h2 className="text-3xl font-bold text-gray-900 mb-4">Let's Connect</h2>
+          <p className="text-gray-700 mb-8 text-lg max-w-3xl mx-auto">
             Have a project in mind or want to discuss how we can help? Drop us a message and we'll get back to you.
           </p>
-          <form onSubmit={handleSubmit} className="max-w-md mx-auto space-y-4">
-            {notification.show && (
-              <div className={`p-4 rounded-lg flex items-center gap-3 ${
-                notification.type === 'success' 
-                  ? 'bg-green-100 text-green-800' 
-                  : 'bg-red-100 text-red-800'
-              }`}>
-                {notification.type === 'success' ? (
-                  <CheckCircle className="w-5 h-5 flex-shrink-0" />
-                ) : (
-                  <AlertCircle className="w-5 h-5 flex-shrink-0" />
-                )}
-                <p className="text-sm">{notification.message}</p>
-              </div>
-            )}
-            
-            {/* Optional Name Field */}
-            <input 
-              type="text" 
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="Your name (optional)"
-              disabled={loading}
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:opacity-50 disabled:cursor-not-allowed"
+          <form onSubmit={handleSubmit} noValidate className="max-w-md mx-auto space-y-4">
+            <FormField
+              {...field('name')}
+              label="Your name"
+              autoComplete="name"
+              maxLength={100}
             />
-            
-            <input 
-              type="email" 
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="Your email address"
+            <FormField
+              {...field('email')}
+              label="Email address"
+              type="email"
+              placeholder="name@company.com"
+              autoComplete="email"
+              maxLength={254}
               required
-              disabled={loading}
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:opacity-50 disabled:cursor-not-allowed"
             />
-            <textarea
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
+            <FormField
+              {...field('message')}
+              label="Message"
               placeholder="Tell us about your project or how we can help..."
-              rows="3"
+              rows={4}
               required
-              disabled={loading}
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent resize-none disabled:opacity-50 disabled:cursor-not-allowed"
             />
-            <button 
-              type="submit"
-              disabled={loading}
-              className="w-full px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              {loading ? (
-                <>
-                  <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                  Sending...
-                </>
-              ) : (
-                <>
-                  <Send className="w-5 h-5" />
-                  Send Message
-                </>
-              )}
-            </button>
+            <FormStatus status={status} />
+            <SubmitButton sending={sending}>Send Message</SubmitButton>
+            <p className="text-sm text-gray-700">
+              See our{' '}
+              <Link to="/privacy-policy" className="underline underline-offset-2 hover:text-blue-800">
+                Privacy Policy
+              </Link>{' '}
+              for how we handle your details.
+            </p>
           </form>
         </div>
       </div>
 
       <div className="max-w-7xl mx-auto px-6 py-12">
-        <div className="grid lg lg:grid-cols-3 md:grid-cols-2 gap-8">
-          <div>
-            <h3 className="text-xl font-bold text-gray-900 mb-4">Gravitorix</h3>
-            <p className="text-gray-600 mb-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-[2fr_1fr_2fr] gap-10">
+          <div className="sm:col-span-2 lg:col-span-1">
+            <h3 className="text-xl font-bold text-gray-900 mb-4">{company.name}</h3>
+            <p className="text-gray-600 max-w-sm">
               Transforming businesses through innovative technology solutions and strategic partnerships.
             </p>
-            <div className="flex space-x-3">
-              {[Facebook, Twitter, Linkedin, Youtube].map((Icon, i) => (
-                <a key={i} href="#" className="w-9 h-9 bg-gray-100 rounded-lg flex items-center justify-center hover:bg-blue-100 hover:text-blue-600 transition-all">
-                  <Icon className="w-4 h-4" />
-                </a>
-              ))}
-            </div>
+            {activeSocialLinks.length > 0 && (
+              <ul className="flex gap-3 mt-6">
+                {activeSocialLinks.map(({ label, icon: Icon, href }) => (
+                  <li key={label}>
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${company.name} on ${label}`}
+                      className="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center hover:bg-blue-100 hover:text-blue-600 transition-colors"
+                    >
+                      <Icon className="w-4 h-4" aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
-<div></div>
-{/* <div></div> */}
-          {/* <div>
-            <h4 className="font-semibold text-gray-900 mb-4">Company</h4>
-            <ul className="space-y-2">
-              {['About Us', 'Our Team', 'Careers', 'News', 'Contact'].map((link, i) => (
-                <li key={i}>
-                  <a href="#" className="text-gray-600 hover:text-blue-600 transition-colors">{link}</a>
-                </li>
-              ))}
-            </ul>
-          </div> */}
 
-          {/* <div>
-            <h4 className="font-semibold text-gray-900 mb-4">Solutions</h4>
+          <nav aria-label="Footer">
+            <h3 className="font-semibold text-gray-900 mb-4">Explore</h3>
             <ul className="space-y-2">
-              {['Enterprise', 'Small Business', 'Startups', 'E-commerce', 'Healthcare'].map((solution, i) => (
-                <li key={i}>
-                  <a href="#" className="text-gray-600 hover:text-blue-600 transition-colors">{solution}</a>
+              {[...sectionLinks, { id: 'contact', label: 'Contact us' }].map(({ id, label }) => (
+                <li key={id}>
+                  <Link to={`/#${id}`} className="text-gray-600 hover:text-blue-600 transition-colors">
+                    {label}
+                  </Link>
                 </li>
               ))}
             </ul>
-          </div> */}
+          </nav>
 
           <div>
-            <h4 className="font-semibold text-gray-900 mb-4">Contact Info</h4>
-            <div className="space-y-4">
+            <h3 className="font-semibold text-gray-900 mb-4">Contact Info</h3>
+            <address className="space-y-4 not-italic">
               <div className="flex items-start gap-3">
-                <MapPin className="w-5 h-5 text-blue-600 mt-1 flex-shrink-0" />
-                <span className="text-gray-600">Gravitorix private limited company 85, Kadalaiyur Rd, Kovilpatti Tamil Nadu 628501</span>
+                <MapPin className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" aria-hidden="true" />
+                <span className="text-gray-600">{company.address}</span>
               </div>
               <div className="flex items-center gap-3">
-                <Phone className="w-5 h-5 text-blue-600 flex-shrink-0" />
-                <a href="tel:+91 73490 12242" className="text-gray-600 hover:text-blue-600 transition-colors">+91 73490 12242</a>
+                <Phone className="w-5 h-5 text-blue-600 flex-shrink-0" aria-hidden="true" />
+                <a href={`tel:${company.phone.replace(/\s/g, '')}`} className="text-gray-600 hover:text-blue-600 transition-colors">{company.phone}</a>
               </div>
               <div className="flex items-center gap-3">
-                <Mail className="w-5 h-5 text-blue-600 flex-shrink-0" />
-                <a href="mailto:contact@gravitorix.com" className="text-gray-600 hover:text-blue-600 transition-colors">contact@gravitorix.com</a>
+                <Mail className="w-5 h-5 text-blue-600 flex-shrink-0" aria-hidden="true" />
+                <a href={`mailto:${company.email}`} className="text-gray-600 hover:text-blue-600 transition-colors break-all">{company.email}</a>
               </div>
-            </div>
+            </address>
           </div>
         </div>
 
-        <div className="border-t border-gray-200 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
-          <p className="text-gray-500 text-sm flex items-center">
-            Made with <Heart className="w-4 h-4 text-red-500 mx-1" /> by Gravitorix © 2025
+        {/* Right padding on small screens keeps the links clear of the back to top button */}
+        <div className="border-t border-gray-200 mt-12 pt-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pr-12 md:pr-16">
+          <p className="text-gray-600 text-sm">
+            Made with{' '}
+            <Heart className="inline w-4 h-4 text-red-500 align-text-bottom" role="img" aria-label="love" />{' '}
+            by {company.name} © {new Date().getFullYear()}
           </p>
-          <div className="flex space-x-6 mt-4 md:mt-0">
-            <Link to="/privacy-policy" className="text-gray-500 hover:text-gray-700 text-sm">Privacy Policy</Link>
-            <Link to="/terms-of-service" className="text-gray-500 hover:text-gray-700 text-sm">Terms of Service</Link>
+          <div className="flex gap-6">
+            <Link to="/privacy-policy" className="text-gray-600 hover:text-blue-600 text-sm">Privacy Policy</Link>
+            <Link to="/terms-of-service" className="text-gray-600 hover:text-blue-600 text-sm">Terms of Service</Link>
           </div>
         </div>
       </div>
